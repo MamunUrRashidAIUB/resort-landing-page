@@ -3,26 +3,32 @@ export default function Features() {
     {
       title: "Infinity Pool",
       desc: "Relax with ocean-facing infinity pool experience.",
+      icon: "🏊‍♂️",
     },
     {
       title: "Luxury Spa",
       desc: "Full body relaxation and wellness treatments.",
+      icon: "💆‍♀️",
     },
     {
       title: "Ocean View Rooms",
       desc: "Wake up with breathtaking sea views.",
+      icon: "🌊",
     },
     {
       title: "Fine Dining",
       desc: "World-class chefs and gourmet meals.",
+      icon: "🍽️",
     },
     {
       title: "Free WiFi",
       desc: "High-speed internet across the resort.",
+      icon: "📶",
     },
     {
       title: "Airport Pickup",
       desc: "Smooth and comfortable travel experience.",
+      icon: "🚕",
     },
   ];
 
@@ -42,8 +48,8 @@ export default function Features() {
           {features.map((item) => (
             <div key={item.title} className="card">
               
-              <div style={{ fontSize: "2rem" }}>
-                ✨
+              <div style={{ fontSize: "2rem" }} aria-hidden="true">
+                {item.icon}
               </div>
 
               <h3 className="card-title">
