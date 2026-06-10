@@ -1,11 +1,9 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [closing, setClosing] = useState(false);
-  const closeTimer = useRef<NodeJS.Timeout | null>(null);
   const [active, setActive] = useState("home");
 
   const links = [
@@ -17,66 +15,44 @@ export default function Navbar() {
   ];
 
   useEffect(() => {
-    const sections = links.map((l) =>
-      document.getElementById(l.id)
-    );
+    const sections = links
+      .map((l) => document.getElementById(l.id))
+      .filter(Boolean) as HTMLElement[];
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id);
-          }
+          if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
       { threshold: 0.6 }
     );
 
-    sections.forEach((sec) => {
-      if (sec) observer.observe(sec);
-    });
-
+    sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    return () => {
-      if (closeTimer.current) {
-        clearTimeout(closeTimer.current);
-      }
-    };
-  }, []);
-
   return (
-    <header className="navbar">
-      <div className="container h-full flex items-center justify-between">
+    <header className="sticky top-0 z-[100] bg-white/80 backdrop-blur border-b border-gray-200">
 
-        <a
-          href="#home"
-          className="logo"
-          onClick={() => {
-            setActive("home");
-            if (open) {
-              setClosing(true);
-              if (closeTimer.current) clearTimeout(closeTimer.current);
-              closeTimer.current = setTimeout(() => {
-                setOpen(false);
-                setClosing(false);
-              }, 300);
-            }
-          }}
-        >
+      {/* NAV BAR */}
+      <div className="h-[72px] md:h-[80px] max-w-[1200px] mx-auto px-4 flex items-center justify-between">
+
+        {/* Logo */}
+        <a href="#home" className="text-xl md:text-2xl font-bold text-teal-600">
           Paradise Resort
         </a>
 
-        {/* Desktop */}
-        <nav className="hidden md:flex gap-8">
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-10">
           {links.map((link) => (
             <a
               key={link.id}
               href={link.href}
-              className={`nav-link ${
-                active === link.id ? "text-teal-600 font-bold" : ""
+              className={`text-base font-medium transition ${
+                active === link.id
+                  ? "text-teal-600"
+                  : "text-gray-600 hover:text-teal-600"
               }`}
             >
               {link.label}
@@ -84,58 +60,50 @@ export default function Navbar() {
           ))}
         </nav>
 
-       <button className="btn-primary hidden md:block">
-  Book Now
-</button>
+        {/* Desktop Button */}
+        <button className="hidden md:block bg-teal-600 text-white px-10 py-3 rounded-xl font-semibold hover:bg-teal-700 transition shadow-md">
+          Book Now
+        </button>
 
-        {/* Mobile */}
+        {/* Mobile Toggle */}
         <button
-          className="md:hidden text-2xl"
-            onClick={() => {
-              if (open) {
-                setClosing(true);
-                if (closeTimer.current) clearTimeout(closeTimer.current);
-                closeTimer.current = setTimeout(() => {
-                  setOpen(false);
-                  setClosing(false);
-                }, 300);
-              } else {
-                setOpen(true);
-              }
-            }}
+          onClick={() => setOpen(!open)}
+          className="md:hidden text-2xl text-gray-800"
         >
-          {open && !closing ? "✕" : "☰"}
+          {open ? "✕" : "☰"}
         </button>
       </div>
 
-      {(open || closing) && (
-        <div
-          className={`md:hidden bg-white border-t px-6 py-4 flex flex-col gap-4 mobile-menu ${
-            closing ? "closing" : "open"
-          }`}
-        >
+      {/* MOBILE MENU */}
+      <div
+        className={`md:hidden border-t border-gray-200 bg-white overflow-hidden transition-all duration-300 ${
+          open ? "max-h-[60vh] py-3" : "max-h-0 py-0"
+        }`}
+      >
+        <div className="max-w-[1200px] mx-auto px-4 flex flex-col gap-2">
+
           {links.map((link) => (
             <a
               key={link.id}
               href={link.href}
-              onClick={() => {
-                // play closing animation then unmount
-                setClosing(true);
-                if (closeTimer.current) clearTimeout(closeTimer.current);
-                closeTimer.current = setTimeout(() => {
-                  setOpen(false);
-                  setClosing(false);
-                }, 300);
-              }}
-              className={`nav-link ${
-                active === link.id ? "font-bold text-teal-600" : ""
+              onClick={() => setOpen(false)}
+              className={`text-base font-medium py-2 px-3 rounded-md transition ${
+                active === link.id
+                  ? "text-teal-600 bg-teal-50"
+                  : "text-gray-600 hover:bg-gray-50"
               }`}
             >
               {link.label}
             </a>
           ))}
+
+          <button className="mt-2 w-full bg-teal-600 text-white py-3 rounded-xl font-semibold text-base">
+            Book Now
+          </button>
+
         </div>
-      )}
+      </div>
+
     </header>
   );
 }
