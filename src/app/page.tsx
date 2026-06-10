@@ -9,13 +9,31 @@ import Testimonials from "@/components/Testimonials";
 export default function Home() {
   return (
     <main>
-     <Navbar />
-     <Hero />
-     <Features />
-     <Rooms />
-     <Gallery />
-     <Testimonials />
-     <Footer />
+      <Navbar />
+
+      <section id="home">
+        <Hero />
+      </section>
+
+      <section id="features">
+        <Features />
+      </section>
+
+      <section id="rooms">
+        <Rooms />
+      </section>
+
+      <section id="gallery">
+        <Gallery />
+      </section>
+
+      <section id="testimonials">
+        <Testimonials />
+      </section>
+
+      <footer id="footer">
+        <Footer />
+      </footer>
     </main>
   );
 }
