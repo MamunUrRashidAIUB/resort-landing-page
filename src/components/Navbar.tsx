@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const closeTimer = useRef<NodeJS.Timeout | null>(null);
   const [active, setActive] = useState("home");
 
   const links = [
@@ -37,6 +39,14 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (closeTimer.current) {
+        clearTimeout(closeTimer.current);
+      }
+    };
+  }, []);
+
   return (
     <header className="navbar">
       <div className="container h-full flex items-center justify-between">
@@ -65,19 +75,42 @@ export default function Navbar() {
         {/* Mobile */}
         <button
           className="md:hidden text-2xl"
-          onClick={() => setOpen(!open)}
+            onClick={() => {
+              if (open) {
+                setClosing(true);
+                if (closeTimer.current) clearTimeout(closeTimer.current);
+                closeTimer.current = setTimeout(() => {
+                  setOpen(false);
+                  setClosing(false);
+                }, 300);
+              } else {
+                setOpen(true);
+              }
+            }}
         >
-          {open ? "✕" : "☰"}
+          {open && !closing ? "✕" : "☰"}
         </button>
       </div>
 
-      {open && (
-        <div className="md:hidden bg-white border-t px-6 py-4 flex flex-col gap-4">
+      {(open || closing) && (
+        <div
+          className={`md:hidden bg-white border-t px-6 py-4 flex flex-col gap-4 mobile-menu ${
+            closing ? "closing" : "open"
+          }`}
+        >
           {links.map((link) => (
             <a
               key={link.id}
               href={link.href}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                // play closing animation then unmount
+                setClosing(true);
+                if (closeTimer.current) clearTimeout(closeTimer.current);
+                closeTimer.current = setTimeout(() => {
+                  setOpen(false);
+                  setClosing(false);
+                }, 300);
+              }}
               className={`nav-link ${
                 active === link.id ? "font-bold text-teal-600" : ""
               }`}
