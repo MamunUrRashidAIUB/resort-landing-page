@@ -5,9 +5,12 @@ import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
 import Rooms from "@/components/Rooms";
 import Testimonials from "@/components/Testimonials";
+import ScrollRevealProvider from "@/components/ScrollRevealProvider";
 
 export default function Home() {
+ 
   return (
+      <ScrollRevealProvider>
     <main>
       <Navbar />
 
@@ -15,15 +18,15 @@ export default function Home() {
         <Hero />
       </section>
 
-      <section id="features">
+      <section id="features" className="section fade-up">
         <Features />
       </section>
 
-      <section id="rooms">
+      <section id="rooms" className="section fade-up">
         <Rooms />
       </section>
 
-      <section id="gallery">
+      <section id="gallery" className="section fade-up">
         <Gallery />
       </section>
 
@@ -35,5 +38,6 @@ export default function Home() {
         <Footer />
       </footer>
     </main>
+      </ScrollRevealProvider>   
   );
 }
