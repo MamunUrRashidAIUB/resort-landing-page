@@ -58,9 +58,9 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <button className="btn-primary hidden md:block">
-          Book Now
-        </button>
+       <button className="btn-primary hidden md:block">
+  Book Now
+</button>
 
         {/* Mobile */}
         <button
