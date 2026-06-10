@@ -4,6 +4,7 @@ import Gallery from "@/components/Gallery";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
 import Rooms from "@/components/Rooms";
+import Testimonials from "@/components/Testimonials";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
      <Features />
      <Rooms />
      <Gallery />
+     <Testimonials />
      <Footer />
     </main>
   );
