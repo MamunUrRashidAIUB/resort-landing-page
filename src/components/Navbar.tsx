@@ -51,7 +51,23 @@ export default function Navbar() {
     <header className="navbar">
       <div className="container h-full flex items-center justify-between">
 
-        <div className="logo">Paradise Resort</div>
+        <a
+          href="#home"
+          className="logo"
+          onClick={() => {
+            setActive("home");
+            if (open) {
+              setClosing(true);
+              if (closeTimer.current) clearTimeout(closeTimer.current);
+              closeTimer.current = setTimeout(() => {
+                setOpen(false);
+                setClosing(false);
+              }, 300);
+            }
+          }}
+        >
+          Paradise Resort
+        </a>
 
         {/* Desktop */}
         <nav className="hidden md:flex gap-8">
