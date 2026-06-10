@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function Gallery() {
   const images = [
     { src: "/g1.jpg", alt: "Resort pool view" },
@@ -26,11 +28,12 @@ export default function Gallery() {
               key={index}
               className="gallery-item"
             >
-              <img
+              <Image
                 src={img.src}
                 alt={img.alt}
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                 className="gallery-image"
-                loading="lazy"
               />
             </article>
           ))}

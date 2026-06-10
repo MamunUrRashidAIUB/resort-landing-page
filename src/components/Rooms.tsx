@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export default function Rooms() {
   const rooms = [
     {
@@ -38,8 +40,15 @@ export default function Rooms() {
 
               <div
                 className="room-image"
-                style={{ backgroundImage: `url(${room.image})` }}
-              />
+              >
+                <Image
+                  src={room.image}
+                  alt={room.title}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                  className="room-image-img"
+                />
+              </div>
 
               <div className="room-content">
 
