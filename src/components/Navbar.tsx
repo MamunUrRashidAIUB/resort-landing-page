@@ -11,7 +11,7 @@ export default function Navbar() {
     { label: "Features", href: "#features", id: "features" },
     { label: "Rooms", href: "#rooms", id: "rooms" },
     { label: "Gallery", href: "#gallery", id: "gallery" },
-    { label: "Contact", href: "#footer", id: "footer" },
+    { label: "Contact", href: "#contact", id: "contact" },
   ];
 
   useEffect(() => {

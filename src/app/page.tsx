@@ -1,3 +1,4 @@
+import Contact from "@/components/Contact";
 import Features from "@/components/Features";
 import Footer from "@/components/Footer";
 import Gallery from "@/components/Gallery";
@@ -10,10 +11,8 @@ import Testimonials from "@/components/Testimonials";
 export default function Home() {
  
   return (
-       
     <main>
       <Navbar />
-
      <section id="home">
         <Hero />
                </section>
@@ -27,15 +26,12 @@ export default function Home() {
                <Gallery />
                </section>
                 <section id="testimonials" className="section fade-up">
-
-
                     <Testimonials />
                 </section>
-                <section id="footer" className="section fade-up">
-
-                      <Footer />
+                <section id="contact" className="section fade-up">
+                    <Contact />
                 </section>
+                 <Footer />
     </main>
-  
   );
 }
