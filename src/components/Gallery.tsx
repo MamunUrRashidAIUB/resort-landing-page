@@ -3,44 +3,40 @@
 import Image from "next/image";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTranslations } from "next-intl";
 
-const images = [
-  { src: "/g1.jpg", alt: "Resort pool view" },
-  { src: "/g2.jpg", alt: "Ocean lounge" },
-  { src: "/g3.jpg", alt: "Luxury room" },
-  { src: "/g4.jpg", alt: "Palm walkway" },
-  { src: "/g5.jpg", alt: "Spa experience" },
-];
+const imageKeys = [
+  { src: "/g1.jpg", key: "pool" },
+  { src: "/g2.jpg", key: "lounge" },
+  { src: "/g3.jpg", key: "room" },
+  { src: "/g4.jpg", key: "walkway" },
+  { src: "/g5.jpg", key: "spa" },
+] as const;
 
 export default function Gallery() {
+  const t = useTranslations("gallery");
   const [index, setIndex] = useState(0);
 
-  const dragEnd = (_: any, info: any) => {
+  const dragEnd = (_: unknown, info: { offset: { x: number } }) => {
     if (info.offset.x < -80) {
-      setIndex((prev) => (prev + 1) % images.length);
+      setIndex((prev) => (prev + 1) % imageKeys.length);
     } else if (info.offset.x > 80) {
-      setIndex((prev) => (prev - 1 + images.length) % images.length);
+      setIndex((prev) => (prev - 1 + imageKeys.length) % imageKeys.length);
     }
   };
 
   return (
     <section className="py-24 bg-white text-black overflow-hidden">
-      
-      {/* HEADER */}
       <div className="text-center mb-14">
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
-          Resort Gallery
+          {t("title")}
         </h2>
-        <p className="text-gray-600 mt-3">
-          Drag to explore luxury moments
-        </p>
+        <p className="text-gray-600 mt-3">{t("subtitle")}</p>
       </div>
 
-      {/* CAROUSEL AREA */}
       <div className="relative h-[520px] flex items-center justify-center">
-
         <AnimatePresence mode="popLayout">
-          {images.map((img, i) => {
+          {imageKeys.map((img, i) => {
             const offset = i - index;
 
             if (Math.abs(offset) > 2) return null;
@@ -66,30 +62,24 @@ export default function Gallery() {
                 }}
                 className="absolute w-[340px] h-[440px] rounded-2xl overflow-hidden cursor-grab active:cursor-grabbing shadow-xl"
               >
-                
-                {/* IMAGE */}
                 <Image
                   src={img.src}
-                  alt={img.alt}
+                  alt={t(`items.${img.key}`)}
                   fill
                   className="object-cover"
                 />
 
-                {/* LIGHT OVERLAY (subtle premium feel) */}
                 <div className="absolute inset-0 bg-gradient-to-t from-white/10 via-transparent to-white/5" />
 
-                {/* CAPTION */}
                 <div className="absolute bottom-5 left-5 right-5">
                   <p className="text-sm font-medium text-black/80 backdrop-blur-sm bg-white/60 px-3 py-1 rounded-lg inline-block">
-                    {img.alt}
+                    {t(`items.${img.key}`)}
                   </p>
                 </div>
-
               </motion.div>
             );
           })}
         </AnimatePresence>
-
       </div>
     </section>
   );

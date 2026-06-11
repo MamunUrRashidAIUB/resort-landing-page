@@ -2,35 +2,18 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTranslations } from "next-intl";
+
+const reviewKeys = ["john", "emily", "michael"] as const;
+const ratings = [5, 5, 4];
 
 export default function Testimonials() {
-  const reviews = [
-    {
-      name: "John Smith",
-      role: "Traveler",
-      text: "Amazing experience! The service and view were beyond expectations.",
-      rating: 5,
-    },
-    {
-      name: "Emily Johnson",
-      role: "Family Guest",
-      text: "Perfect place for family vacation. Kids loved the pool and beach.",
-      rating: 5,
-    },
-    {
-      name: "Michael Brown",
-      role: "Couple Stay",
-      text: "Very peaceful and romantic environment. Highly recommended.",
-      rating: 4,
-    },
-  ];
-
+  const t = useTranslations("testimonials");
   const [index, setIndex] = useState(0);
 
   const getCard = (i: number) => {
-    const position = (i - index + reviews.length) % reviews.length;
+    const position = (i - index + reviewKeys.length) % reviewKeys.length;
 
-    // 0 = active, 1 = behind, 2 = back
     if (position > 2) return null;
 
     const styles = {
@@ -60,29 +43,27 @@ export default function Testimonials() {
   return (
     <section className=" bg-white">
       <div className="max-w-[900px] mx-auto px-6 text-center">
-
-        {/* Header */}
         <div className="mb-14">
           <p className="text-xs tracking-[0.2em] uppercase font-semibold text-teal-600">
-            Testimonials
+            {t("eyebrow")}
           </p>
 
           <h2 className="mt-3 text-4xl font-bold text-gray-900">
-            Voices of Experience
+            {t("title")}
           </h2>
         </div>
 
-        {/* STACK */}
         <div className="relative h-[320px] flex items-center justify-center">
-
           <AnimatePresence mode="popLayout">
-            {reviews.map((review, i) => {
+            {reviewKeys.map((key, i) => {
               const style = getCard(i);
               if (!style) return null;
 
+              const rating = ratings[i];
+
               return (
                 <motion.div
-                  key={i}
+                  key={key}
                   onClick={() => setIndex(i)}
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={style}
@@ -91,55 +72,51 @@ export default function Testimonials() {
                   className="absolute w-full max-w-xl cursor-pointer"
                 >
                   <div className="bg-white border border-gray-100 shadow-xl rounded-2xl p-8 text-center">
-
-                    {/* Stars */}
                     <div className="text-yellow-400 mb-3">
-                      {"★".repeat(review.rating)}
-                      {"☆".repeat(5 - review.rating)}
+                      {"★".repeat(rating)}
+                      {"☆".repeat(5 - rating)}
                     </div>
 
-                    {/* Text */}
                     <p className="text-gray-600 text-lg leading-relaxed">
-                      “{review.text}”
+                      &ldquo;{t(`items.${key}.text`)}&rdquo;
                     </p>
 
-                    {/* Name */}
                     <div className="mt-6">
                       <div className="font-semibold text-gray-900">
-                        {review.name}
+                        {t(`items.${key}.name`)}
                       </div>
                       <div className="text-sm text-gray-500">
-                        {review.role}
+                        {t(`items.${key}.role`)}
                       </div>
                     </div>
-
                   </div>
                 </motion.div>
               );
             })}
           </AnimatePresence>
-
         </div>
 
-        {/* CONTROLS */}
         <div className="flex justify-center gap-3 mt-10">
           <button
             onClick={() =>
-              setIndex((prev) => (prev - 1 + reviews.length) % reviews.length)
+              setIndex(
+                (prev) => (prev - 1 + reviewKeys.length) % reviewKeys.length
+              )
             }
             className="px-4 py-2 rounded-lg border border-gray-200 hover:bg-gray-50"
           >
-            Prev
+            {t("prev")}
           </button>
 
           <button
-            onClick={() => setIndex((prev) => (prev + 1) % reviews.length)}
+            onClick={() =>
+              setIndex((prev) => (prev + 1) % reviewKeys.length)
+            }
             className="px-4 py-2 rounded-lg bg-teal-600 text-white hover:bg-teal-700"
           >
-            Next
+            {t("next")}
           </button>
         </div>
-
       </div>
     </section>
   );

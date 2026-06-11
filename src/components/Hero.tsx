@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 const images = ["/Hero.jpg", "/hero2.jpg", "/hero3.jpg"];
 
 export default function Hero() {
+  const t = useTranslations("hero");
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -18,8 +20,6 @@ export default function Hero() {
 
   return (
     <section className="relative isolate z-0 h-screen w-full overflow-hidden flex items-center justify-center">
-
-      {/* Background Images */}
       {images.map((img, i) => (
         <Image
           key={i}
@@ -33,34 +33,28 @@ export default function Hero() {
         />
       ))}
 
-      {/* Overlay */}
       <div className="absolute inset-0 bg-black/60 md:bg-black/50 z-10 pointer-events-none" />
 
-      {/* Content */}
       <div className="relative z-20 max-w-3xl px-6 text-center md:text-left">
-
         <h1 className="text-4xl md:text-6xl font-bold text-white leading-tight">
-          Escape To Paradise
+          {t("title")}
         </h1>
 
         <p className="mt-4 text-base md:text-lg text-gray-200">
-          Luxury resort experience with ocean views, spa, and world-class hospitality.
+          {t("subtitle")}
         </p>
 
         <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-
           <button className="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-xl font-semibold transition shadow-md">
-            Book Now
+            {t("book")}
           </button>
 
           <button className="border border-white/70 text-white px-8 py-3 rounded-xl font-semibold hover:bg-white hover:text-black transition">
-            Explore Rooms
+            {t("explore")}
           </button>
-
         </div>
       </div>
 
-      {/* Dots */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-20">
         {images.map((_, i) => (
           <button
@@ -72,7 +66,6 @@ export default function Hero() {
           />
         ))}
       </div>
-
     </section>
   );
 }
