@@ -1,5 +1,6 @@
 "use client";
 
+import Reveal from "@/components/Reveal";
 import { useTranslations } from "next-intl";
 
 const linkKeys = ["home", "rooms", "gallery", "contact"] as const;
@@ -13,15 +14,15 @@ export default function Footer() {
     <footer className="bg-gray-900 text-gray-300 pt-20 pb-10">
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
+          <Reveal>
             <h3 className="text-xl font-bold text-white">{t("brand")}</h3>
 
             <p className="mt-4 text-sm leading-relaxed text-gray-400">
               {t("description")}
             </p>
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={0.1}>
             <h4 className="text-sm font-semibold text-white mb-4">
               {t("quickLinks")}
             </h4>
@@ -31,16 +32,16 @@ export default function Footer() {
                 <li key={key}>
                   <a
                     href={`#${key === "home" ? "home" : key}`}
-                    className="text-gray-400 hover:text-teal-400 transition"
+                    className="text-gray-400 hover:text-teal-400 transition-colors duration-300"
                   >
                     {tNav(key)}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={0.2}>
             <h4 className="text-sm font-semibold text-white mb-4">
               {t("contact")}
             </h4>
@@ -50,9 +51,9 @@ export default function Footer() {
               <li>{t("phone")}</li>
               <li>{t("location")}</li>
             </ul>
-          </div>
+          </Reveal>
 
-          <div>
+          <Reveal delay={0.3}>
             <h4 className="text-sm font-semibold text-white mb-4">
               {t("followUs")}
             </h4>
@@ -62,35 +63,37 @@ export default function Footer() {
                 <a
                   key={key}
                   href="#"
-                  className="text-gray-400 hover:text-teal-400 transition"
+                  className="text-gray-400 hover:text-teal-400 transition-colors duration-300"
                 >
                   {t(`social.${key}`)}
                 </a>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
 
-        <div className="mt-14 border-t border-gray-800 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-gray-500 text-center md:text-left">
-            © {new Date().getFullYear()} {t("brand")}. {t("copyright")}
-          </p>
+        <Reveal delay={0.15}>
+          <div className="mt-14 border-t border-gray-800 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <p className="text-sm text-gray-500 text-center md:text-left">
+              © {new Date().getFullYear()} {t("brand")}. {t("copyright")}
+            </p>
 
-          <div className="flex gap-4 text-sm">
-            <a
-              className="text-gray-500 hover:text-teal-400 transition"
-              href="#"
-            >
-              {t("privacy")}
-            </a>
-            <a
-              className="text-gray-500 hover:text-teal-400 transition"
-              href="#"
-            >
-              {t("terms")}
-            </a>
+            <div className="flex gap-4 text-sm">
+              <a
+                className="text-gray-500 hover:text-teal-400 transition-colors duration-300"
+                href="#"
+              >
+                {t("privacy")}
+              </a>
+              <a
+                className="text-gray-500 hover:text-teal-400 transition-colors duration-300"
+                href="#"
+              >
+                {t("terms")}
+              </a>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </footer>
   );

@@ -1,10 +1,14 @@
 "use client";
 
+import Reveal from "@/components/Reveal";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 
 const roomTypeKeys = ["deluxe", "family", "villa"] as const;
 const guestOptionKeys = ["one", "two", "three", "fourPlus"] as const;
+const smoothEase = [0.22, 1, 0.36, 1] as const;
+const inputClass =
+  "w-full rounded-xl border border-gray-200 px-4 py-3 outline-none transition-all duration-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20";
 
 export default function Contact() {
   const t = useTranslations("contact");
@@ -13,7 +17,7 @@ export default function Contact() {
   return (
     <section className="py-24 bg-gradient-to-b from-white to-teal-50">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <Reveal className="text-center max-w-2xl mx-auto mb-14">
           <p className="text-xs uppercase tracking-[0.25em] font-semibold text-teal-600">
             {t("eyebrow")}
           </p>
@@ -23,13 +27,14 @@ export default function Contact() {
           </h2>
 
           <p className="mt-4 text-gray-600">{t("subtitle")}</p>
-        </div>
+        </Reveal>
 
         <div className="grid lg:grid-cols-2 gap-10">
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.7, ease: smoothEase }}
             className="rounded-3xl overflow-hidden relative min-h-[600px]"
           >
             <img
@@ -64,7 +69,8 @@ export default function Contact() {
           <motion.form
             initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.7, ease: smoothEase }}
             className="bg-white rounded-3xl p-8 md:p-10 shadow-xl border border-gray-100"
           >
             <div className="grid md:grid-cols-2 gap-5">
@@ -76,7 +82,7 @@ export default function Contact() {
                 <input
                   type="text"
                   placeholder={t("form.fullNamePlaceholder")}
-                  className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-teal-500"
+                  className={inputClass}
                 />
               </div>
 
@@ -88,7 +94,7 @@ export default function Contact() {
                 <input
                   type="email"
                   placeholder={t("form.emailPlaceholder")}
-                  className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-teal-500"
+                  className={inputClass}
                 />
               </div>
 
@@ -99,7 +105,7 @@ export default function Contact() {
 
                 <input
                   type="date"
-                  className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-teal-500"
+                  className={inputClass}
                 />
               </div>
 
@@ -110,7 +116,7 @@ export default function Contact() {
 
                 <input
                   type="date"
-                  className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-teal-500"
+                  className={inputClass}
                 />
               </div>
 
@@ -119,7 +125,7 @@ export default function Contact() {
                   {t("form.guests")}
                 </label>
 
-                <select className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-teal-500">
+                <select className={inputClass}>
                   {guestOptionKeys.map((key) => (
                     <option key={key}>{t(`form.guestOptions.${key}`)}</option>
                   ))}
@@ -131,7 +137,7 @@ export default function Contact() {
                   {t("form.roomType")}
                 </label>
 
-                <select className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-teal-500">
+                <select className={inputClass}>
                   {roomTypeKeys.map((key) => (
                     <option key={key}>{tRooms(`${key}.title`)}</option>
                   ))}
@@ -147,25 +153,16 @@ export default function Contact() {
               <textarea
                 rows={5}
                 placeholder={t("form.specialRequestPlaceholder")}
-                className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none resize-none focus:border-teal-500"
+                className={`${inputClass} resize-none`}
               />
             </div>
 
             <motion.button
+              type="submit"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.97 }}
-              className="
-                mt-6
-                w-full
-                rounded-xl
-                bg-teal-600
-                py-4
-                text-white
-                font-semibold
-                shadow-lg
-                hover:bg-teal-700
-                transition
-              "
+              transition={{ duration: 0.3, ease: smoothEase }}
+              className="btn-smooth mt-6 w-full rounded-xl bg-teal-600 py-4 text-white font-semibold shadow-lg hover:bg-teal-700"
             >
               {t("form.submit")}
             </motion.button>

@@ -1,8 +1,11 @@
 "use client";
 
+import Reveal from "@/components/Reveal";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
+
+const smoothEase = [0.22, 1, 0.36, 1] as const;
 
 const reviewKeys = ["john", "emily", "michael"] as const;
 const ratings = [5, 5, 4];
@@ -43,7 +46,7 @@ export default function Testimonials() {
   return (
     <section className=" bg-white">
       <div className="max-w-[900px] mx-auto px-6 text-center">
-        <div className="mb-14">
+        <Reveal className="mb-14">
           <p className="text-xs tracking-[0.2em] uppercase font-semibold text-teal-600">
             {t("eyebrow")}
           </p>
@@ -51,7 +54,7 @@ export default function Testimonials() {
           <h2 className="mt-3 text-4xl font-bold text-gray-900">
             {t("title")}
           </h2>
-        </div>
+        </Reveal>
 
         <div className="relative h-[320px] flex items-center justify-center">
           <AnimatePresence mode="popLayout">
@@ -68,10 +71,10 @@ export default function Testimonials() {
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={style}
                   exit={{ opacity: 0, scale: 0.8 }}
-                  transition={{ duration: 0.4 }}
+                  transition={{ duration: 0.55, ease: smoothEase }}
                   className="absolute w-full max-w-xl cursor-pointer"
                 >
-                  <div className="bg-white border border-gray-100 shadow-xl rounded-2xl p-8 text-center">
+                  <div className="bg-white border border-gray-100 shadow-xl rounded-2xl p-8 text-center transition-shadow duration-300 hover:shadow-2xl">
                     <div className="text-yellow-400 mb-3">
                       {"★".repeat(rating)}
                       {"☆".repeat(5 - rating)}
@@ -98,21 +101,23 @@ export default function Testimonials() {
 
         <div className="flex justify-center gap-3 mt-10">
           <button
+            type="button"
             onClick={() =>
               setIndex(
                 (prev) => (prev - 1 + reviewKeys.length) % reviewKeys.length
               )
             }
-            className="px-4 py-2 rounded-lg border border-gray-200 hover:bg-gray-50"
+            className="btn-smooth px-4 py-2 rounded-lg border border-gray-200 hover:bg-gray-50"
           >
             {t("prev")}
           </button>
 
           <button
+            type="button"
             onClick={() =>
               setIndex((prev) => (prev + 1) % reviewKeys.length)
             }
-            className="px-4 py-2 rounded-lg bg-teal-600 text-white hover:bg-teal-700"
+            className="btn-smooth px-4 py-2 rounded-lg bg-teal-600 text-white hover:bg-teal-700"
           >
             {t("next")}
           </button>

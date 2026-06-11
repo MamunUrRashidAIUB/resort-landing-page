@@ -1,7 +1,10 @@
 "use client";
 
+import Reveal from "@/components/Reveal";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+
+const smoothEase = [0.22, 1, 0.36, 1] as const;
 
 const roomKeys = [
   { key: "deluxe", price: "$120", image: "/room1.jpg" },
@@ -15,7 +18,7 @@ export default function Rooms() {
   return (
     <section className=" bg-white">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <Reveal className="text-center max-w-2xl mx-auto mb-14">
           <p className="text-xs tracking-[0.2em] uppercase font-semibold text-teal-600">
             {t("eyebrow")}
           </p>
@@ -25,7 +28,7 @@ export default function Rooms() {
           </h2>
 
           <p className="mt-4 text-gray-600">{t("subtitle")}</p>
-        </div>
+        </Reveal>
 
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {roomKeys.map((room, i) => (
@@ -34,8 +37,8 @@ export default function Rooms() {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.15 }}
-              whileHover={{ scale: 1.03 }}
+              transition={{ delay: i * 0.15, duration: 0.7, ease: smoothEase }}
+              whileHover={{ scale: 1.03, y: -4 }}
               className="relative h-[400px] rounded-2xl overflow-hidden shadow-lg cursor-pointer"
             >
               <motion.img
@@ -43,7 +46,7 @@ export default function Rooms() {
                 alt={t(`items.${room.key}.title`)}
                 className="absolute inset-0 h-full w-full object-cover"
                 whileHover={{ scale: 1.08 }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.7, ease: smoothEase }}
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
@@ -65,8 +68,10 @@ export default function Rooms() {
                 </p>
 
                 <motion.button
-                  whileTap={{ scale: 0.95 }}
-                  whileHover={{ scale: 1.05 }}
+                  type="button"
+                  whileTap={{ scale: 0.97 }}
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.3, ease: smoothEase }}
                   className="
                     mt-5 w-full
                     bg-white/10 backdrop-blur-md
@@ -76,7 +81,7 @@ export default function Rooms() {
                     font-semibold text-sm
                     tracking-wide
                     hover:bg-teal-500/20 hover:border-teal-400/40
-                    transition
+                    transition-all duration-300
                   "
                 >
                   {t("book")}

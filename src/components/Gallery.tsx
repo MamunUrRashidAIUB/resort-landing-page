@@ -1,5 +1,6 @@
 "use client";
 
+import Reveal from "@/components/Reveal";
 import Image from "next/image";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -27,12 +28,12 @@ export default function Gallery() {
 
   return (
     <section className="py-24 bg-white text-black overflow-hidden">
-      <div className="text-center mb-14">
+      <Reveal className="text-center mb-14 px-6">
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
           {t("title")}
         </h2>
         <p className="text-gray-600 mt-3">{t("subtitle")}</p>
-      </div>
+      </Reveal>
 
       <div className="relative h-[520px] flex items-center justify-center">
         <AnimatePresence mode="popLayout">
@@ -57,8 +58,9 @@ export default function Gallery() {
                 }}
                 transition={{
                   type: "spring",
-                  stiffness: 180,
-                  damping: 20,
+                  stiffness: 140,
+                  damping: 22,
+                  mass: 0.8,
                 }}
                 className="absolute w-[340px] h-[440px] rounded-2xl overflow-hidden cursor-grab active:cursor-grabbing shadow-xl"
               >

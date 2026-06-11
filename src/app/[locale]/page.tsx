@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import Gallery from "@/components/Gallery";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
+import PageShell from "@/components/PageShell";
 import Rooms from "@/components/Rooms";
 import Testimonials from "@/components/Testimonials";
 import { setRequestLocale } from "next-intl/server";
@@ -17,6 +18,7 @@ export default async function Home({ params }: Props) {
   setRequestLocale(locale);
 
   return (
+    <PageShell>
     <main>
       <Navbar />
 
@@ -46,5 +48,6 @@ export default async function Home({ params }: Props) {
 
       <Footer />
     </main>
+    </PageShell>
   );
 }
