@@ -25,7 +25,7 @@ export default function Rooms() {
   ];
 
   return (
-    <section className="py-24 bg-white">
+    <section className=" bg-white">
       <div className="max-w-[1200px] mx-auto px-6">
 
         {/* HEADER */}

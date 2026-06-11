@@ -58,7 +58,7 @@ export default function Testimonials() {
   };
 
   return (
-    <section className="py-24 bg-white">
+    <section className=" bg-white">
       <div className="max-w-[900px] mx-auto px-6 text-center">
 
         {/* Header */}
